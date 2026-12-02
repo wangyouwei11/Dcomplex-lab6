@@ -32,8 +32,8 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
-		<Unit filename="mycomplex.cpp" />
-		<Unit filename="mycomplex.h" />
+		<Unit filename="complex.cpp" />
+		<Unit filename="complex.h" />
 		<Unit filename="testcmp.cpp" />
 		<Extensions>
 			<code_completion />

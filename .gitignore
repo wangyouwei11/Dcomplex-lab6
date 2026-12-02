@@ -1,5 +1,14 @@
+
 app
 *.exe
 *.txt
 check_const
 check_compare
+
+# Doxygen documentation
+/doc/
+/html/
+/latex/
+
+# Compiled object files
+*.o
