@@ -1,4 +1,4 @@
-# Сборка программы в текущем каталоге.
+# Сборка программы в каталогах bin и bin/obj.
 SHELL := cmd.exe
 .SHELLFLAGS := /C
 .DEFAULT_GOAL := all
@@ -7,26 +7,32 @@ CXX := g++
 CXXFLAGS := -g -Wall -std=c++11
 LDFLAGS :=
 
-TARGET := testcmp.exe
-OBJECTS := testcmp.o complex.o
+BINDIR := bin
+OBJDIR := bin/obj
+TARGET := $(BINDIR)/testcmp.exe
+OBJECTS := $(OBJDIR)/testcmp.o $(OBJDIR)/complex.o
 
 .PHONY: all clean
 
 all: $(TARGET)
 
 # Компоновка исполняемого файла.
-$(TARGET): $(OBJECTS)
+$(TARGET): $(OBJECTS) | $(BINDIR)
 	$(CXX) $(LDFLAGS) -o $@ $^
 
-# Раздельная компиляция исходных файлов.
-testcmp.o: testcmp.cpp complex.h
+# Общее правило компиляции исходных файлов.
+$(OBJDIR)/%.o: %.cpp complex.h | $(OBJDIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-complex.o: complex.cpp complex.h
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+# Создание каталогов перед сборкой.
+$(BINDIR):
+	if not exist "bin" mkdir "bin"
 
-# Удаление файлов, созданных при сборке.
+$(OBJDIR): | $(BINDIR)
+	if not exist "bin\obj" mkdir "bin\obj"
+
+# Удаление результатов сборки; пустые каталоги сохраняются.
 clean:
-	if exist "testcmp.o" del /Q "testcmp.o"
-	if exist "complex.o" del /Q "complex.o"
-	if exist "$(TARGET)" del /Q "$(TARGET)"
+	if exist "bin\obj\testcmp.o" del /Q "bin\obj\testcmp.o"
+	if exist "bin\obj\complex.o" del /Q "bin\obj\complex.o"
+	if exist "bin\testcmp.exe" del /Q "bin\testcmp.exe"
